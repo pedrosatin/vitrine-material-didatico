@@ -2,7 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
 <title>Material didático de Pedro Satin</title>
 <meta name="description" content="Artefatos de aula autorais de Pedro Satin (UniCesumar): processo de software com agentes, laboratório de agentes no Dify, runtime de tool calling, laboratório de prompt injection, extrator de diff de pull request, servidores MCP e a prova de Programação Web de 2024.">
 <link rel="canonical" href="https://pedrosatin.github.io/vitrine-material-didatico/">
@@ -41,9 +43,10 @@
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     background: var(--bg);
     color: var(--text);
     font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -55,7 +58,6 @@
   h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.01em; }
   .role { color: var(--muted); margin: 0 0 22px; font-size: 1rem; }
   .intro { margin: 0; max-width: 62ch; }
-  .intro + .intro { margin-top: 14px; }
   h2 { font-size: 1.35rem; margin: 0 0 10px; letter-spacing: -0.01em; }
   h3 { font-size: 0.95rem; margin: 22px 0 6px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
   main { padding: 36px 0 0; }
@@ -79,8 +81,19 @@
     padding: 1px 5px;
     overflow-wrap: anywhere;
   }
-  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
-  a:hover { text-decoration-thickness: 2px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; touch-action: manipulation; }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover { text-decoration-thickness: 2px; }
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .skip-link {
+    position: absolute;
+    top: max(8px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    padding: 0 8px;
+    background: var(--bg);
+  }
+  .skip-link:not(:focus) { clip-path: inset(50%); }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 16px; }
   .stack li {
     margin: 0;
@@ -105,16 +118,16 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header>
   <div class="wrap">
     <h1>Material didático de Pedro Satin</h1>
-    <p class="role">Professor de Tecnologias Emergentes em Engenharia de Software, Engenharia de Software, 8º semestre, UniCesumar</p>
-    <p class="intro">Esta página reúne os artefatos de código que escrevi para a disciplina e para as aulas de programação. Todos foram usados em sala. São materiais executáveis: o aluno roda, quebra e observa o comportamento.</p>
-    <p class="intro">Cada item descreve o artefato, o problema de ensino que ele resolve, a stack e onde está o código. Todos os links desta página foram verificados. As páginas no ar respondem 200 e os repositórios e as imagens Docker são públicos.</p>
+    <p class="role">Tecnologias Emergentes em Engenharia de Software · 8º semestre, UniCesumar</p>
+    <p class="intro">Materiais executáveis que escrevi e usei em aulas de Tecnologias Emergentes e de programação, com links públicos e verificados.</p>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="conteudo" tabindex="-1">
 
   <section class="card">
     <p class="kicker">Processo de software com agentes</p>
